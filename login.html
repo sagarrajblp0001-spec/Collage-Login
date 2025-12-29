@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>College Login</title>
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: url("bg.jpg") no-repeat center center/cover;;
+    font-family:Arial;
+}
+.container{
+    width:360px;
+    background:#6809e4;
+    padding:25px;
+    color:#fff;
+    border-radius:10px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:5px;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:orange;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+}
+a{ color:orange; cursor:pointer; text-decoration:none; }
+.hidden{ display:none; }
+.right{ text-align:right; font-size:14px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<form id="login" action="login.php" method="POST">
+<h2>Sign In</h2>
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+
+<p class="right">
+<a href="#" onclick="showForgot()">Forgot Password?</a>
+</p>
+
+<button name="login">Login</button>
+<p>New user? <a onclick="showSignup()">Signup</a></p>
+</form>
+
+<!-- SIGNUP -->
+<form id="signup" class="hidden" action="signup.php" method="POST">
+<h2>Sign Up</h2>
+<input type="text" name="fullname" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+<button name="signup">Create Account</button>
+<p>Already user? <a onclick="showLogin()">Login</a></p>
+</form>
+
+<!-- FORGOT PASSWORD -->
+<form id="forgot" class="hidden" action="send_otp.php" method="POST">
+<h2>Forgot Password</h2>
+<input type="email" name="email" placeholder="Enter Email" required>
+<button name="send">Send OTP</button>
+<p><a onclick="showLogin()">Back to Login</a></p>
+</form>
+
+
+</div>
+
+<script>
+function showSignup(){
+  login.classList.add("hidden");
+  signup.classList.remove("hidden");
+  forgot.classList.add("hidden");
+}
+function showLogin(){
+  signup.classList.add("hidden");
+  forgot.classList.add("hidden");
+  login.classList.remove("hidden");
+}
+function showForgot(){
+  login.classList.add("hidden");
+  forgot.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
+
